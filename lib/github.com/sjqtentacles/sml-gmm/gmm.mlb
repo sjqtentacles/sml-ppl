@@ -1,0 +1,5 @@
+$(SML_LIB)/basis/basis.mlb
+../sml-distrib/distrib.mlb
+../sml-matrix/sml-matrix.mlb
+gmm.sig
+gmm.sml

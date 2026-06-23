@@ -1,0 +1,8 @@
+$(SML_LIB)/basis/basis.mlb
+../sml-distrib/distrib.mlb
+../sml-bayesnet/bayesnet.mlb
+../sml-gmm/gmm.mlb
+../sml-particle/particle.mlb
+../sml-gp/gp.mlb
+ppl.sig
+ppl.sml

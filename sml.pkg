@@ -1,4 +1,9 @@
 package github.com/sjqtentacles/sml-ppl
 
 require {
+  github.com/sjqtentacles/sml-bayesnet
+  github.com/sjqtentacles/sml-distrib
+  github.com/sjqtentacles/sml-gmm
+  github.com/sjqtentacles/sml-gp
+  github.com/sjqtentacles/sml-particle
 }

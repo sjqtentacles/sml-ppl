@@ -21,6 +21,36 @@ val (is, rng') = Ppl.importanceSample m 1000 rng
 val (mh, rng'') = Ppl.metropolisHastings m 500 rng
 ```
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+builds a Beta-Bernoulli model, observes fixed evidence, computes the exact
+posterior mean in closed form, and compares it against seeded importance-
+sampling and Metropolis-Hastings estimates (output is byte-identical under
+MLton and Poly/ML):
+
+```
+Probabilistic programming worked example
+
+Beta-Bernoulli model: prior Beta(alpha=2.0, beta=2.0)
+  observations: 8 flips (6 heads, 2 tails)
+
+Exact posterior mean (conjugate closed form):
+  E[theta | data] = 0.666667
+
+One sample from the prior (seed=42):
+  theta ~ prior -> 0.748453
+
+Importance sampling estimate (n=2000, seed continues from prior draw):
+  mean = 0.668624   ess = 1104.8782
+
+Metropolis-Hastings estimate (steps=2000, seed continues from IS draw):
+  mean = 0.654560
+
+Wave 2 probabilistic stack smoke test (BayesNet/Gmm/Particle/Gp compose):
+  stackSmoke () = true
+```
+
 ## Building
 
 ```sh

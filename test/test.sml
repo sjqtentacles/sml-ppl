@@ -75,6 +75,34 @@ struct
     val () = check "metropolisHastings checks the record"
                (allReject (fn m => P.metropolisHastings m 10 rng))
 
+    val () = section "vendored subsets"
+    fun near (a, b) = Real.abs (a - b) < 1E~9
+    fun gmmRejects data k = (ignore (Gmm.em data k); false) handle Gmm.Invalid _ => true
+    fun means data k = #means (Gmm.em data k)
+    val nan = Real.posInf - Real.posInf
+    val () = check "Gmm.em separates unsorted data"
+               (ListPair.allEq near (means [5.0, 1.0, 5.1, 1.1] 2, [1.05, 5.05]))
+    val () = check "Gmm.em uses every point"
+               (ListPair.allEq near (means [1.0, 2.0, 3.0, 4.0, 9.0] 2, [2.0, 6.5]))
+    val () = check "Gmm.em checks its arguments"
+               (gmmRejects [] 1 andalso gmmRejects [1.0] 0 andalso gmmRejects [1.0] 2
+                andalso gmmRejects [1.0, nan] 1)
+    val () = check "Gp.rbf with length-scale 0"
+               (near (Gp.rbf 0.0 2.0 2.0, 1.0) andalso near (Gp.rbf 0.0 0.0 1.0, 0.0))
+    val () = check "Gp.rbf rejects a NaN length-scale"
+               ((ignore (Gp.rbf nan 0.0 1.0); false) handle Gp.Invalid _ => true)
+    val () = check "Matrix.solve does not depend on the scale"
+               (ListPair.allEq near
+                  (Matrix.solve (Matrix.fromRows [[2E~10, 1E~10], [1E~10, 3E~10]]) [4E~10, 7E~10],
+                   [1.0, 2.0]))
+    fun draws (0, _, acc) = acc
+      | draws (n, s, acc) =
+          let val (x, s') = Pcg32.real01 s in draws (n - 1, s', x :: acc) end
+    val () = check "Pcg32.real01 fills [0,1)"
+               (Real.abs (List.foldl op+ 0.0 (draws (1000, Pcg32.seed 0w42, [])) / 1000.0 - 0.5) < 0.05)
+    val () = check "Gamma pdf at infinity is 0"
+               (near (Distrib.Gamma.pdf {shape = 2.0, scale = 1.0} Real.posInf, 0.0))
+
     val () = section "wave2 stack smoke"
     val () = check "bayesnet/gmm/particle/gp compose" (P.stackSmoke ())
   in

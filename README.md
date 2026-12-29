@@ -21,6 +21,9 @@ val (is, rng') = Ppl.importanceSample m 1000 rng
 val (mh, rng'') = Ppl.metropolisHastings m 500 rng
 ```
 
+`Ppl.Ppl` is raised when `alpha` or `beta` is not finite and > 0, when the
+number of draws or steps is below 1, and when every importance weight is zero.
+
 ## Example
 
 `make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which

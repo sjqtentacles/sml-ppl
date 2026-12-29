@@ -39,13 +39,13 @@ Exact posterior mean (conjugate closed form):
   E[theta | data] = 0.666667
 
 One sample from the prior (seed=42):
-  theta ~ prior -> 0.748453
+  theta ~ prior -> 0.347207
 
 Importance sampling estimate (n=2000, seed continues from prior draw):
-  mean = 0.668624   ess = 1104.8782
+  mean = 0.666340   ess = 1143.3275
 
 Metropolis-Hastings estimate (steps=2000, seed continues from IS draw):
-  mean = 0.654560
+  mean = 0.665405
 
 Wave 2 probabilistic stack smoke test (BayesNet/Gmm/Particle/Gp compose):
   stackSmoke () = true

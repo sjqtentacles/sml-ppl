@@ -1,7 +1,13 @@
 structure Gp :> GP =
 struct
-  (* Squared-exponential (RBF) kernel with length-scale l. *)
-  fun rbf l x x' = Math.exp (~0.5 * Math.pow ((x - x') / l, 2.0))
+  exception Invalid of string
+
+  (* Squared-exponential (RBF) kernel with length-scale l. Only l^2 matters, and
+     l = 0 is the limit: 1 where the points coincide, 0 elsewhere. *)
+  fun rbf l x x' =
+    if Real.isNan l then raise Invalid "length-scale out of range"
+    else if Real.== (l, 0.0) andalso Real.== (x, x') then 1.0
+    else Math.exp (~0.5 * Math.pow ((x - x') / l, 2.0))
 
   (* Tiny diagonal jitter: regularises K so the linear solve is stable and the
      posterior mean very nearly interpolates the (noise-free) training data. *)
